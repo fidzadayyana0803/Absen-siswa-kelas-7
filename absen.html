@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAKAD - SMP Negeri 25 Buton</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #2980b9;
+            --bg-color: #f0f2f5;
+            --danger: #e74c3c;
+            --success: #27ae60;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+        }
+        .header h1 { margin: 0; color: var(--primary-color); font-size: 26px; }
+        .header p { margin: 5px 0; color: #666; font-weight: bold; }
+
+        .no-print {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group { display: flex; flex-direction: column; }
+        label { margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        
+        select, input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-simpan { background: var(--primary-color); color: white; width: 100%; margin-top: 15px; }
+        .btn-print { background: #27ae60; color: white; margin-top: 10px; }
+        .btn-reset { background: #95a5a6; color: white; margin-top: 10px; }
+
+        .table-section { margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th { background: #ecf0f1; color: var(--primary-color); padding: 12px; border: 1px solid #bdc3c7; }
+        td { border: 1px solid #bdc3c7; padding: 10px; text-align: center; }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: white;
+            font-weight: bold;
+        }
+        .bg-success { background: var(--success); }
+        .bg-danger { background: var(--danger); }
+        .bg-warning { background: #f39c12; }
+        .bg-info { background: #3498db; }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        @media print {
+            @page { margin: 1cm; }
+            body { background: white; padding: 0; }
+            .no-print { display: none !important; }
+            .container { box-shadow: none; border: none; width: 100%; max-width: none; padding: 0; }
+            .btn-delete { display: none; }
+            th { background: #eee !important; color: black !important; }
+            .badge { border: 1px solid #000; color: black !important; background: transparent !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>DAFTAR NILAI & PRESENSI SISWA</h1>
+        <p>SMP NEGERI 25 BUTON</p>
+        <p>Tahun Pelajaran 2026</p>
+    </div>
+
+    <div class="no-print">
+        <form id="scoreForm">
+            <div class="input-grid">
+                <div class="form-group">
+                    <label>Nama Siswa</label>
+                    <select id="namaSiswa" required>
+                        <option value="">-- Pilih Nama Siswa --</option>
+                        <option value="Alfilan Desra Zahsgad">Alfilan Desra Zahsgad</option>
+                        <option value="Arif">Arif</option>
+                        <option value="Arkan Anugrah">Arkan Anugrah</option>
+                        <option value="Asctar jaelani rachman">Asctar jaelani rachman</option>
+                        <option value="Arin Wirdan">Arin Wirdan</option>
+                        <option value="Azrin pratama Asri">Azrin pratama Asri</option>
+                        <option value="Bilal Al Nani">Bilal Al Nani</option>
+                        <option value="Cakra">Cakra</option>
+                        <option value="Deliya Tasriani">Deliya Tasriani</option>
+                        <option value="Muhammad Alfatin">Muhammad Alfatin</option>
+                        <option value="Muhammad Tarmizzih">Muhammad Tarmizzih</option>
+                        <option value="Rabela Bilqis Meidina Rahayu Zaimin">Rabela Bilqis Meidina Rahayu Zaimin</option>
+                        <option value="Wa Ode Aqila">Wa Ode Aqila</option>
+                        <option value="Wa Ode Riska Aprilia">Wa Ode Riska Aprilia</option>
+                        <option value="Aan">Aan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kehadiran</label>
+                    <select id="absen" required>
+                        <option value="Hadir">Hadir</option>
+                        <option value="Sakit">Sakit</option>
+                        <option value="Izin">Izin</option>
+                        <option value="Alpa">Alpa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nilai Harian (Opsional)</label>
+                    <input type="number" id="harian" min="0" max="100" placeholder="Kosong = 0">
+                </div>
+                <div class="form-group">
+                    <label>Ulangan Harian (Opsional)</label>
+                    <input type="number" id="ulangan" min="0" max="100" placeholder="Kosong = 0">
+                </div>
+                <div class="form-group">
+                    <label>Nilai UAS (Opsional)</label>
+                    <input type="number" id="uas" min="0" max="100" placeholder="Kosong = 0">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-simpan">Tambahkan Ke Tabel</button>
+        </form>
+        <div style="display: flex; gap: 10px;">
+            <button onclick="window.print()" class="btn btn-print">Download PDF / Cetak Laporan</button>
+            <button onclick="location.reload()" class="btn btn-reset">Bersihkan Data</button>
+        </div>
+    </div>
+
+    <div class="table-section">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30px;">No</th>
+                    <th>Tanggal</th>
+                    <th>Nama Lengkap Siswa</th>
+                    <th>Absensi</th>
+                    <th>NH</th>
+                    <th>UH</th>
+                    <th>UAS</th>
+                    <th>Rata-Rata</th>
+                    <th>Status (KKTP 65)</th>
+                    <th class="no-print">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="resultTable">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        Aplikasi Manajemen Nilai &copy; 2026 | Dikembangkan oleh <strong>Naim Asman, S.T., Gr.</strong>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('scoreForm');
+    const tableBody = document.getElementById('resultTable');
+    let counter = 1;
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Tanggal Otomatis
+        const sekarang = new Date();
+        const opsiTanggal = { year: 'numeric', month: '2-digit', day: '2-digit' };
+        const formatTanggal = sekarang.toLocaleDateString('id-ID', opsiTanggal);
+
+        const nama = document.getElementById('namaSiswa').value;
+        const absen = document.getElementById('absen').value;
+
+        // Logika Nilai Opsional: Jika kosong maka dianggap 0
+        const n1 = parseFloat(document.getElementById('harian').value) || 0;
+        const n2 = parseFloat(document.getElementById('ulangan').value) || 0;
+        const n3 = parseFloat(document.getElementById('uas').value) || 0;
+
+        const rataRata = ((n1 + n2 + n3) / 3).toFixed(1);
+        const status = rataRata >= 65 ? "TUNTAS" : "TIDAK MENCUKUPI";
+        const statusClass = rataRata >= 65 ? "bg-success" : "bg-danger";
+
+        let absenClass = 'bg-info';
+        if(absen === 'Sakit' || absen === 'Izin') absenClass = 'bg-warning';
+        if(absen === 'Alpa') absenClass = 'bg-danger';
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${counter++}</td>
+            <td>${formatTanggal}</td>
+            <td style="text-align:left; font-weight: 500;">${nama}</td>
+            <td><span class="badge ${absenClass}">${absen}</span></td>
+            <td>${n1}</td>
+            <td>${n2}</td>
+            <td>${n3}</td>
+            <td><strong>${rataRata}</strong></td>
+            <td><span class="badge ${statusClass}">${status}</span></td>
+            <td class="no-print"><button class="btn-delete" onclick="this.parentElement.parentElement.remove()" style="background:#e74c3c; color:white; border:none; border-radius:4px; padding:4px 8px; cursor:pointer;">Hapus</button></td>
+        `;
+
+        tableBody.appendChild(row);
+        
+        // Hapus nama dari daftar agar tidak ganda
+        const select = document.getElementById('namaSiswa');
+        for (let i=0; i<select.length; i++) {
+            if (select.options[i].value === nama) {
+                select.remove(i);
+                break;
+            }
+        }
+        
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
